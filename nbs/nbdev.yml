@@ -1,0 +1,9 @@
+project:
+  output-dir: _docs
+
+website:
+  title: "fastai-V3"
+  site-url: "https://tripathysagar.github.io/fastai-V3"
+  description: "implementing fastai v3 2019 course"
+  repo-branch: main
+  repo-url: "https://github.com/tripathysagar/fastai-V3"
