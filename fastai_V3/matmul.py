@@ -18,6 +18,7 @@ from fastai.vision.all import *
 from fastcore.all import *
 from torchvision import transforms
 from PIL import Image
+import torch
 
 # %% ../nbs/01_matmul.ipynb 6
 path = untar_data(URLs.MNIST)
@@ -41,9 +42,10 @@ x_valid = torch.cat([file2tensor(i) for i in test_imgs], dim=0).view(-1, 28*28)
 # %% ../nbs/01_matmul.ipynb 11
 def file2label(image_path): 
     return int(image_path.parent.name)
-y_train = torch.Tensor([file2label(i) for i in train_imgs])
-y_valid = torch.Tensor([file2label(i) for i in test_imgs])
 
-# %% ../nbs/01_matmul.ipynb 35
+y_train = torch.Tensor([file2label(i) for i in train_imgs]).long()
+y_valid = torch.Tensor([file2label(i) for i in test_imgs]).long()
+
+# %% ../nbs/01_matmul.ipynb 36
 def near(a,b): return torch.allclose(a, b, rtol=1e-3, atol=1e-5)
 def test_near(a,b): test(a,b,near)
